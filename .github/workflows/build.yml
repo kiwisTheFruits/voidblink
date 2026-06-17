@@ -19,28 +19,18 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Unzip mod source
-        run: |
-          unzip voidblink-mod-source.zip
-          ls -la
-
-      - name: Make gradlew executable
-        run: |
-          cd voidblink
-          chmod +x gradlew 2>/dev/null || true
-          if [ ! -f "gradlew" ]; then
-            gradle wrapper --gradle-version 8.8
-          fi
-
-      - name: Setup Gradle
+      - name: Install Gradle 8.8
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.8'
 
+      - name: Unzip mod source
+        run: unzip voidblink-mod-source.zip
+
       - name: Build mod
         run: |
           cd voidblink
-          gradle build --no-daemon
+          gradle build --no-daemon -g /home/runner/.gradle
 
       - name: Upload mod jar
         uses: actions/upload-artifact@v4
